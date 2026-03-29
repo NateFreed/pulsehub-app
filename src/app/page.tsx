@@ -1,37 +1,95 @@
-export default function PulseHub() {
-  const products = [
-    { name: 'ReviewPulse', desc: 'AI review management', color: '#f59e0b', url: 'https://reviewpulse.pages.dev', stat: '4.6★' },
-    { name: 'LeadPulse', desc: 'AI lead scoring CRM', color: '#10b981', url: 'https://leadpulse.pages.dev', stat: '$45K' },
-    { name: 'ProposalPulse', desc: 'AI proposal builder', color: '#f59e0b', url: 'https://proposalpulse.pages.dev', stat: '68%' },
-    { name: 'ClientPulse', desc: 'Client reporting', color: '#6366f1', url: 'https://clientpulse.pages.dev', stat: '8 clients' },
-    { name: 'HirePulse', desc: 'AI hiring', color: '#0ea5e9', url: 'https://hirepulse-4y4.pages.dev', stat: '2 roles' },
-    { name: 'SupportPulse', desc: 'AI customer support', color: '#14b8a6', url: 'https://supportpulse.pages.dev', stat: '78% AI' },
-    { name: 'SitePulse', desc: 'Website audit & SEO', color: '#f43f5e', url: 'https://sitepulse-dq3.pages.dev', stat: '82/100' },
-    { name: 'Glow', desc: 'Creator monetization', color: '#ec4899', url: 'https://biolinks-a4u.pages.dev', stat: '1.2K views' },
-  ];
+import Link from 'next/link';
+
+const PRODUCTS = [
+  { name: 'SitePulse', desc: 'AI website audit & SEO', price: '$15/mo', vs: 'Semrush $139', color: '#f43f5e', url: 'https://sitepulse-dq3.pages.dev' },
+  { name: 'LeadPulse', desc: 'AI lead scoring & CRM', price: '$19/mo', vs: 'Salesforce $75+', color: '#22c55e', url: 'https://leadpulse.pages.dev' },
+  { name: 'ProposalPulse', desc: 'AI proposals & e-signatures', price: '$9/mo', vs: 'Proposify $49', color: '#a855f7', url: 'https://proposalpulse.pages.dev' },
+  { name: 'ClientPulse', desc: 'White-label client reports', price: '$29/mo', vs: 'DashThis $249', color: '#6366f1', url: 'https://clientpulse.pages.dev' },
+  { name: 'HirePulse', desc: 'AI hiring for small teams', price: '$29/mo', vs: 'Greenhouse $500+', color: '#0ea5e9', url: 'https://hirepulse-4y4.pages.dev' },
+  { name: 'SupportPulse', desc: 'AI customer support chatbot', price: '$29/mo', vs: 'Intercom $534+', color: '#14b8a6', url: 'https://supportpulse.pages.dev' },
+  { name: 'ReviewPulse', desc: 'AI review management', price: '$19/mo', vs: 'BirdEye $299', color: '#f59e0b', url: 'https://reviewpulse.pages.dev' },
+  { name: 'Glow', desc: 'Creator monetization platform', price: '$9/mo', vs: 'Linktree $24', color: '#ec4899', url: 'https://biolinks-a4u.pages.dev' },
+];
+
+export default function Home() {
   return (
-    <main className="min-h-screen bg-zinc-950 text-zinc-100 p-8">
-      <h1 className="text-3xl font-bold mb-2 text-center">PulseHub</h1>
-      <p className="text-zinc-500 text-center mb-8">Your Business Command Center — 8 AI-powered tools in one place</p>
-      <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-        {products.map(p => (
-          <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block bg-zinc-900 border border-zinc-800 rounded-xl p-5 hover:border-zinc-600 transition-all">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-3">
-                <div className="w-3 h-3 rounded-full" style={{ background: p.color }} />
-                <div>
-                  <h3 className="font-semibold">{p.name}</h3>
-                  <p className="text-xs text-zinc-500">{p.desc}</p>
+    <main className="flex-1 flex flex-col">
+      <nav className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl px-6 py-3 flex items-center justify-between">
+        <span className="text-xl font-bold tracking-tight"><span className="bg-gradient-to-r from-accent-light to-accent bg-clip-text text-transparent">Pulse</span><span className="text-foreground">Hub</span></span>
+        <div className="flex items-center gap-3">
+          <Link href="/auth/login" className="px-4 py-2 rounded-lg text-sm font-medium text-muted hover:text-foreground transition-colors">Sign In</Link>
+          <Link href="/auth/signup" className="px-5 py-2 bg-accent hover:bg-accent-light rounded-xl text-sm font-semibold text-white shadow-sm shadow-accent/20 transition-all hover:-translate-y-0.5">Get Started</Link>
+        </div>
+      </nav>
+
+      <section className="flex flex-col items-center justify-center px-4 text-center relative overflow-hidden py-24">
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] rounded-full bg-accent/5 blur-[160px] pointer-events-none" />
+        <div className="max-w-3xl relative z-10">
+          <div className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full border border-border bg-surface/50 backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+            <span className="text-sm text-muted">8 AI tools. One platform. From $79/mo.</span>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6">
+            <span className="text-foreground">The </span>
+            <span className="bg-gradient-to-r from-accent-light via-purple-400 to-accent bg-clip-text text-transparent">Pulse</span>
+            <span className="text-foreground"> Suite</span>
+          </h1>
+          <p className="text-xl md:text-2xl text-muted mb-4">Everything your business needs to grow.</p>
+          <p className="text-lg text-muted/60 mb-10"><span className="text-foreground font-semibold">All AI-powered. All 10x cheaper than the alternative.</span></p>
+          <Link href="/auth/signup" className="px-8 py-4 bg-accent hover:bg-accent-light rounded-xl font-semibold text-lg text-white shadow-lg shadow-accent/25 transition-all hover:-translate-y-0.5">Start Free — No Credit Card</Link>
+        </div>
+      </section>
+
+      <section className="py-20 px-4">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-muted mb-12">The complete SMB toolkit</h2>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {PRODUCTS.map((p) => (
+              <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="glow-card p-5 flex flex-col hover:-translate-y-1 transition-all">
+                <div className="flex items-center gap-2 mb-3">
+                  <div className="w-3 h-3 rounded-full" style={{ backgroundColor: p.color }} />
+                  <h3 className="text-base font-bold text-foreground">{p.name}</h3>
                 </div>
-              </div>
-              <span className="text-lg font-bold">{p.stat}</span>
+                <p className="text-sm text-muted mb-3 flex-1">{p.desc}</p>
+                <span className="text-xs text-muted"><span className="text-foreground font-semibold">{p.price}</span> vs {p.vs}</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 px-4 border-t border-border">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-muted mb-4">Bundle & Save</h2>
+          <p className="text-center text-sm text-muted/60 mb-12">Individual tools cost $159/mo total. The bundle saves you 50%+.</p>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="glow-card p-6">
+              <h3 className="text-lg font-bold text-foreground mb-1">Starter</h3>
+              <p className="text-sm text-muted mb-3">Pick any 2 tools</p>
+              <p className="text-3xl font-bold text-foreground mb-4">$29<span className="text-sm text-muted font-normal">/mo</span></p>
+              <Link href="/auth/signup" className="block w-full py-2.5 border border-border rounded-xl text-sm font-semibold text-center text-muted hover:text-foreground transition-all">Get Started</Link>
             </div>
-          </a>
-        ))}
-      </div>
-      <div className="text-center mt-8">
-        <a href="https://pulse-suite.pages.dev" className="text-sm text-violet-400 hover:underline">View full Pulse Suite →</a>
-      </div>
+            <div className="glow-card p-6 ring-2 ring-accent/30 relative">
+              <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 bg-accent rounded-full text-xs font-semibold text-white">Best Value</div>
+              <h3 className="text-lg font-bold text-foreground mb-1">Growth</h3>
+              <p className="text-sm text-muted mb-3">All 8 tools</p>
+              <p className="text-3xl font-bold text-foreground mb-4">$79<span className="text-sm text-muted font-normal">/mo</span></p>
+              <Link href="/auth/signup" className="block w-full py-2.5 bg-accent hover:bg-accent-light rounded-xl text-sm font-semibold text-center text-white shadow-sm shadow-accent/20 transition-all hover:-translate-y-0.5">Start Free Trial</Link>
+            </div>
+            <div className="glow-card p-6">
+              <h3 className="text-lg font-bold text-foreground mb-1">Enterprise</h3>
+              <p className="text-sm text-muted mb-3">All tools + team + priority</p>
+              <p className="text-3xl font-bold text-foreground mb-4">$129<span className="text-sm text-muted font-normal">/mo</span></p>
+              <Link href="/auth/signup" className="block w-full py-2.5 border border-border rounded-xl text-sm font-semibold text-center text-muted hover:text-foreground transition-all">Contact Sales</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-border py-8 px-4 text-center">
+        <span className="text-xl font-bold tracking-tight"><span className="bg-gradient-to-r from-accent-light to-accent bg-clip-text text-transparent">Pulse</span><span className="text-foreground">Hub</span></span>
+        <p className="text-sm text-muted mt-2">AI-powered tools for businesses that want to grow.</p>
+      </footer>
     </main>
   );
 }

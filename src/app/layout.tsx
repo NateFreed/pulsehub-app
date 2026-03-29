@@ -15,6 +15,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "PulseHub — Your Business Command Center",
   description: "One dashboard for all your Pulse products. See reviews, leads, clients, hiring, and support in one place.",
+  openGraph: {
+    title: "PulseHub - Business Command Center",
+    description: "One dashboard for reviews, leads, clients, hiring, and support.",
+    type: "website",
+    siteName: "PulseHub",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PulseHub - Business Command Center",
+    description: "One dashboard for reviews, leads, clients, hiring, and support.",
+  },
+  keywords: ["business dashboard", "all-in-one business tools", "SMB software", "business intelligence", "pulse suite"],
 };
 
 export default function RootLayout({

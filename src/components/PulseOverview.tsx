@@ -14,11 +14,15 @@ interface PulseProduct {
 const PULSE_PRODUCTS: PulseProduct[] = [
   { name: 'SitePulse', icon: '🌐', color: '#f43f5e', metric: 'Site Score', value: '72/100', trend: '+3 pts', url: '/sitepulse', active: true },
   { name: 'LeadPulse', icon: '🎯', color: '#22c55e', metric: 'Active Leads', value: '24', trend: '+5 this week', url: '/leadpulse', active: true },
-  { name: 'ProposalPulse', icon: '📝', color: '#f59e0b', metric: 'Pipeline', value: '$45.2K', trend: '67% accept rate', url: '/proposalpulse', active: true },
+  { name: 'ProposalPulse', icon: '📝', color: '#8b5cf6', metric: 'Pipeline', value: '$45.2K', trend: '67% accept rate', url: '/proposalpulse', active: true },
+  { name: 'InvoicePulse', icon: '💰', color: '#10b981', metric: 'Outstanding', value: '$2,984', trend: '2 invoices sent', url: '/invoicepulse', active: true },
   { name: 'ClientPulse', icon: '📊', color: '#6366f1', metric: 'Active Clients', value: '8', trend: '+2 this month', url: '/clientpulse', active: true },
+  { name: 'ReviewPulse', icon: '⭐', color: '#f59e0b', metric: 'Avg Rating', value: '4.6', trend: '+12 reviews', url: '/reviewpulse', active: true },
+  { name: 'BookPulse', icon: '📅', color: '#f97316', metric: 'Upcoming', value: '4', trend: '3 this week', url: '/bookpulse', active: true },
+  { name: 'FormPulse', icon: '📋', color: '#06b6d4', metric: 'Responses', value: '156', trend: '+23 this week', url: '/formpulse', active: true },
+  { name: 'AnalyticsPulse', icon: '📈', color: '#3b82f6', metric: 'Visitors', value: '2,847', trend: '+12% vs last week', url: '/analyticspulse', active: true },
   { name: 'HirePulse', icon: '👥', color: '#0ea5e9', metric: 'Open Positions', value: '3', trend: '12 applicants', url: '/hirepulse', active: false },
   { name: 'SupportPulse', icon: '💬', color: '#14b8a6', metric: 'AI Resolution', value: '87%', trend: '+5%', url: '/supportpulse', active: false },
-  { name: 'ReviewPulse', icon: '⭐', color: '#f59e0b', metric: 'Avg Rating', value: '4.6', trend: '+12 reviews', url: '/reviewpulse', active: true },
   { name: 'Glow', icon: '✨', color: '#ec4899', metric: 'Page Views', value: '1,234', trend: '+23% this week', url: '/glow', active: false },
 ];
 
